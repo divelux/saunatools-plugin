@@ -1,0 +1,49 @@
+{% set v = __SELF__.view %}
+<div class="st st-temp" id="{{ v.id|e }}">
+<form class="st-form" method="get" action="{{ (v.action ~ '#' ~ v.id)|e }}" aria-label="{{ v.s.t_form_label|e }}">
+    {% for pair in v.keep %}<input type="hidden" name="{{ pair[0]|e }}" value="{{ pair[1]|e }}">{% endfor %}
+    <input type="hidden" name="{{ v.id }}[go]" value="1">
+    <fieldset class="st-field">
+        <legend>{{ v.s.t_from|e }}</legend>
+        <div class="st-segs">
+            <label class="st-seg"><input type="radio" name="{{ v.id }}[from]" value="f"{{ v.from == 'f' ? ' checked' }}><span>{{ v.s.t_from_f|e }}</span></label>
+            <label class="st-seg"><input type="radio" name="{{ v.id }}[from]" value="c"{{ v.from == 'c' ? ' checked' }}><span>{{ v.s.t_from_c|e }}</span></label>
+        </div>
+    </fieldset>
+    <div class="st-nums">
+        <label class="st-num"><span>{{ v.s.t_value|e }}</span><span class="st-inp"><input type="text" inputmode="decimal" size="6" name="{{ v.id }}[v]" value="{{ v.typed|e }}"{% if v.error %} aria-invalid="true" aria-describedby="{{ v.id }}-err"{% endif %}><i>°</i></span></label>
+        <p class="st-actions"><button type="submit" class="st-btn">{{ v.s.t_submit|e }}</button></p>
+    </div>
+</form>
+<div class="st-out">
+    {% if v.error %}
+    <div class="st-result st-result-err" role="alert"><p class="st-sub" id="{{ v.id }}-err">{{ v.error|e }}</p></div>
+    {% elseif v.headline %}
+    <div class="st-result" role="status">
+        <p class="st-headline">{{ v.headline|e }}</p>
+        <p class="st-hint">{{ v.formula|e }}</p>
+    </div>
+    {% else %}
+    <div class="st-result"><p class="st-sub">{{ v.s.t_empty|e }}</p></div>
+    {% endif %}
+
+    {% if v.showTable %}
+    <div class="st-box">
+        <p class="st-h" id="{{ v.id }}-table">{{ v.s.t_table_heading|e }}</p>
+        <div class="st-scroll" tabindex="0" role="region" aria-labelledby="{{ v.id }}-table">
+            <table class="st-rules st-ttable">
+                <caption>{{ v.s.t_table_caption|e }}</caption>
+                <thead><tr><th scope="col">{{ v.s.t_col_f|e }}</th><th scope="col">{{ v.s.t_col_c|e }}</th></tr></thead>
+                <tbody>
+                {% for row in v.table %}<tr><th scope="row">{{ row[0]|e }}</th><td>{{ row[1]|e }}</td></tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if v.credit %}
+    <p class="st-credit">{{ v.creditHtml|raw }}</p>
+    {% endif %}
+</div>
+</div>

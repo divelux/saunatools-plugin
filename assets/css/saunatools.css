@@ -1,0 +1,76 @@
+/* Sauna Tools for REDAXO: frontend styles. All rules are scoped to .st.
+ * Change the look with the custom properties below, or set the module's "Load styles" to no and style it yourself. */
+.st {
+  --st-ink: #1f1a16;
+  --st-muted: #5f564e;
+  --st-line: #d9cfc4;
+  --st-surface: #faf6f1;
+  --st-accent: #b4501a;
+  --st-accent-ink: #fff;
+  --st-error: #a3261d;
+  --st-radius: 6px;
+  color: var(--st-ink);
+  max-width: 46rem;
+  line-height: 1.5;
+}
+.st *, .st *::before, .st *::after { box-sizing: border-box; }
+.st-form { margin: 0 0 1.25rem; }
+.st-field { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+.st-field > legend, .st-dimname, .st-num > span:first-child { font-weight: 600; font-size: .95rem; padding: 0; margin: 0 0 .4rem; display: block; }
+.st-segs { display: flex; flex-wrap: wrap; gap: .5rem; }
+.st-seg { position: relative; display: inline-flex; }
+.st-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.st-seg span { border: 1px solid var(--st-line); border-radius: var(--st-radius); padding: .5rem .9rem; min-height: 44px; display: inline-flex; align-items: center; background: #fff; }
+.st-seg input:checked + span { border-color: var(--st-accent); box-shadow: inset 0 0 0 1px var(--st-accent); font-weight: 600; }
+.st-seg input:focus-visible + span, .st-check input:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 2px; }
+.st-dims, .st-nums { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: flex-end; }
+.st-dim, .st-num { display: block; min-width: 0; }
+.st-pair { display: flex; gap: .4rem; }
+.st-inp { display: inline-flex; align-items: center; border: 1px solid var(--st-line); border-radius: var(--st-radius); background: #fff; padding: 0 .6rem 0 0; }
+.st-inp:focus-within { outline: 2px solid var(--st-accent); outline-offset: 1px; }
+.st-inp input { border: 0; background: transparent; font: inherit; color: inherit; padding: .55rem .6rem; min-height: 44px; width: 5.5rem; font-variant-numeric: tabular-nums; }
+.st-inp input:focus { outline: none; }
+.st-inp input[aria-invalid="true"] { color: var(--st-error); }
+.st-inp:has(input[aria-invalid="true"]) { border-color: var(--st-error); }
+.st-inp i { font-style: normal; color: var(--st-muted); font-size: .9rem; }
+.st-check { display: flex; gap: .6rem; align-items: flex-start; margin-top: .75rem; cursor: pointer; }
+.st-check input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; flex: none; accent-color: var(--st-accent); }
+.st-hint { color: var(--st-muted); font-size: .9rem; margin: .5rem 0 0; }
+.st-err { color: var(--st-error); font-size: .95rem; margin: .4rem 0 0; font-weight: 600; }
+.st-actions { margin: 0; }
+.st-btn { font: inherit; font-weight: 600; background: var(--st-accent); color: var(--st-accent-ink); border: 0; border-radius: var(--st-radius); padding: .7rem 1.2rem; min-height: 44px; cursor: pointer; }
+.st-btn:hover { filter: brightness(.95); }
+.st-btn:focus-visible { outline: 2px solid var(--st-ink); outline-offset: 2px; }
+/* Show only the fields of the chosen units. Without :has() support both groups show; the selected one counts. */
+.st-heater:has(input[name$="[u]"][value="ft"]:checked) .st-g-m,
+.st-heater:has(input[name$="[u]"][value="m"]:checked) .st-g-ft { display: none; }
+.st-result { background: var(--st-surface); border: 1px solid var(--st-line); border-radius: var(--st-radius); padding: 1rem 1.1rem; margin: 0 0 1rem; }
+.st-result-err { border-color: var(--st-error); }
+.st-kicker { margin: 0; color: var(--st-muted); font-size: .9rem; }
+.st-headline { margin: .15rem 0 .35rem; font-size: 1.6rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.st-sub { margin: 0; }
+.st-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; margin: 1rem 0 0; }
+.st-stat { min-width: 0; }
+.st-stat dt { font-size: .85rem; color: var(--st-muted); }
+.st-stat dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.st-stat small { display: block; font-weight: 400; color: var(--st-muted); }
+.st-notes { margin: 1rem 0 0; padding-left: 1.2rem; }
+.st-callout { border-left: 3px solid var(--st-accent); padding: .25rem 0 .25rem .9rem; margin: 0 0 1rem; }
+.st-box { margin: 0 0 1rem; }
+.st-h { font-weight: 700; margin: 0 0 .4rem; }
+.st-list { margin: 0; padding-left: 1.2rem; }
+.st-list li { margin: 0 0 .35rem; }
+.st-scroll { overflow-x: auto; }
+.st-scroll:focus-visible { outline: 2px solid var(--st-accent); }
+.st-rules { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.st-rules caption { text-align: left; color: var(--st-muted); font-size: .9rem; padding: 0 0 .4rem; }
+.st-rules th, .st-rules td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--st-line); vertical-align: top; }
+.st-rules thead th { font-size: .85rem; color: var(--st-muted); font-weight: 600; }
+.st-ttable { width: auto; min-width: 14rem; }
+.st-method { margin: 0 0 1rem; }
+.st-method summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.st-method ol { padding-left: 1.2rem; }
+.st-credit { font-size: .85rem; color: var(--st-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .st-btn, .st-seg span { transition: filter 120ms ease, border-color 120ms ease; }
+}
