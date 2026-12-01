@@ -15,8 +15,8 @@ class Plugin extends PluginBase
     public function pluginDetails()
     {
         return [
-            'name' => 'divelux.saunatools::lang.plugin.name',
-            'description' => 'divelux.saunatools::lang.plugin.description',
+            'name' => 'Sauna Tools',
+            'description' => 'Sauna heater size calculator and °F/°C converter for sauna thermometers.',
             'author' => 'DIVELUX',
             'icon' => 'icon-fire',
             'homepage' => 'https://diveluxsaunahat.com/pages/sauna-tools',
